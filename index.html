@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puti-AI 教學工具庫 — 備份網站</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.15);
+        --tag-bg: #334155;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .pill .count {
+      opacity: 0.75;
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+    .section-block {
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span.sec-count {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-title {
+      font-weight: 650;
+      font-size: 0.98rem;
+      margin: 0;
+      word-break: break-word;
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+      white-space: pre-line;
+      word-break: break-word;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .link-item a {
+      color: var(--accent);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .link-item a:hover { text-decoration: underline; }
+    .copy-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--tag-bg); color: var(--text); }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+    .card-footer a { color: var(--muted); text-decoration: none; }
+    .card-footer a:hover { color: var(--accent); }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 id="boardTitle">Puti-AI 教學工具庫 — 自動備份網站</h1>
+          <div class="meta" id="boardMeta">載入中...</div>
+        </div>
+        <div class="actions">
+          <a id="padletLink" class="btn" href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">開啟原 Padlet</a>
+          <button class="btn" id="exportCsvBtn">匯出 CSV</button>
+          <button class="btn btn-primary" id="exportJsonBtn">匯出 JSON</button>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="搜尋工具名稱、說明、分類或網址..." />
+        <label class="toggle-label">
+          <input type="checkbox" id="onlyLinksChk" />
+          只顯示含連結項目
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div id="categoryPills" class="pills"></div>
+    <div id="content"></div>
+  </main>
+
+  <script>
+    let rawData = null;
+    let selectedSectionId = "ALL";
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return iso;
+      return d.toLocaleString("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function shortUrl(url) {
+      try {
+        const u = new URL(url);
+        const path = u.pathname === "/" ? "" : u.pathname;
+        return u.hostname.replace(/^www\./, "") + path;
+      } catch {
+        return url;
+      }
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      if (!rawData) return;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const onlyLinks = document.getElementById("onlyLinksChk").checked;
+
+      // Render pills
+      const pillsEl = document.getElementById("categoryPills");
+      const allCount = rawData.sections.reduce((acc, s) => acc + s.items.length, 0);
+      let pillsHtml = `<button class="pill ${selectedSectionId === "ALL" ? "active" : ""}" data-id="ALL">全部<span class="count">(${allCount})</span></button>`;
+      for (const sec of rawData.sections) {
+        pillsHtml += `<button class="pill ${selectedSectionId === sec.id ? "active" : ""}" data-id="${escapeHtml(sec.id)}">${escapeHtml(sec.title)}<span class="count">(${sec.items.length})</span></button>`;
+      }
+      pillsEl.innerHTML = pillsHtml;
+      pillsEl.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedSectionId = btn.dataset.id;
+          render();
+        });
+      });
+
+      // Filter sections & items
+      const contentEl = document.getElementById("content");
+      let html = "";
+      let shownItems = 0;
+
+      for (const sec of rawData.sections) {
+        if (selectedSectionId !== "ALL" && sec.id !== selectedSectionId) continue;
+        const items = sec.items.filter(item => {
+          if (onlyLinks && (!item.links || item.links.length === 0)) return false;
+          if (!q) return true;
+          const hay = [
+            sec.title,
+            item.title,
+            item.description,
+            ...(item.links || [])
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+        if (items.length === 0) continue;
+        shownItems += items.length;
+
+        html += `<section class="section-block">
+          <h2 class="section-title">${escapeHtml(sec.title)} <span class="sec-count">${items.length} 項</span></h2>
+          <div class="grid">`;
+
+        for (const item of items) {
+          const linksHtml = (item.links || []).map(url => `
+            <div class="link-item">
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(url)}">${escapeHtml(shortUrl(url))}</a>
+              <button class="copy-btn" data-url="${escapeHtml(url)}">複製</button>
+            </div>
+          `).join("");
+
+          const descClean = (item.description || "").trim();
+          const showDesc = descClean && !item.links.includes(descClean);
+
+          html += `<article class="card">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${showDesc ? `<p class="card-desc">${escapeHtml(descClean)}</p>` : ""}
+            ${linksHtml ? `<div class="links-list">${linksHtml}</div>` : ""}
+            <div class="card-footer">
+              <span>更新：${escapeHtml((item.updated_at || "").slice(0, 10))}</span>
+              ${item.permalink ? `<a href="${escapeHtml(item.permalink)}" target="_blank" rel="noopener">原貼文 ↗</a>` : ""}
+            </div>
+          </article>`;
+        }
+        html += `</div></section>`;
+      }
+
+      contentEl.innerHTML = html || `<div class="empty">找不到符合條件的工具項目。</div>`;
+      contentEl.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.url);
+            btn.textContent = "已複製";
+            setTimeout(() => (btn.textContent = "複製"), 1200);
+          } catch {}
+        });
+      });
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function setupExports() {
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        if (!rawData) return;
+        downloadFile("puti_ai_tools_backup.json", JSON.stringify(rawData, null, 2), "application/json");
+      });
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        if (!rawData) return;
+        const rows = [["分類", "標題", "連結", "說明", "更新時間", "原貼文"]];
+        const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+        for (const sec of rawData.sections) {
+          for (const item of sec.items) {
+            rows.push([
+              sec.title,
+              item.title,
+              (item.links || []).join(" | "),
+              item.description,
+              item.updated_at,
+              item.permalink
+            ]);
+          }
+        }
+        const csv = "\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\n");
+        downloadFile("puti_ai_tools_backup.csv", csv, "text/csv;charset=utf-8");
+      });
+    }
+
+    async function init() {
+      setupExports();
+      document.getElementById("searchInput").addEventListener("input", render);
+      document.getElementById("onlyLinksChk").addEventListener("change", render);
+
+      if (window.__EMBEDDED_DATA__) {
+        rawData = window.__EMBEDDED_DATA__;
+      } else {
+        const res = await fetch("./data/tools.json");
+        rawData = await res.json();
+      }
+      document.getElementById("boardTitle").textContent = `${rawData.title} — 備份網站`;
+      document.getElementById("padletLink").href = rawData.board_url || "https://padlet.com/clongwh/puti_ai_tools";
+      document.getElementById("boardMeta").textContent =
+        `共 ${rawData.total_sections} 個分類、${rawData.total_items} 筆工具與貼文 ｜ 最後備份：${formatDate(rawData.backed_up_at)}`;
+      render();
+    }
+
+    init().catch(err => {
+      document.getElementById("boardMeta").textContent = "資料載入失敗：" + err.message;
+    });
+  </script>
+</body>
+</html>
