@@ -1,9 +1,9 @@
 {
   "title": "Puti-AI 教學工具庫(Teaching Tools Hub)",
   "board_url": "https://padlet.com/clongwh/puti_ai_tools",
-  "backed_up_at": "2026-12-06T14:46:49.544844+00:00",
+  "backed_up_at": "2026-12-13T11:48:24.637258+00:00",
   "total_sections": 28,
-  "total_items": 399,
+  "total_items": 403,
   "sections": [
     {
       "id": "271534386",
@@ -74,6 +74,17 @@
       "id": "304945232",
       "title": "講師經歷",
       "items": [
+        {
+          "id": "4178662555",
+          "title": "【42】2026-12-09，海洋教育研習講師(枋寮國小)",
+          "description": "https://www.facebook.com/share/p/1GJVEpdjFm/",
+          "links": [
+            "https://www.facebook.com/share/p/1GJVEpdjFm/"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/E851Q0KjgqdOaVAb",
+          "created_at": "2026-12-09T12:38:07.585Z",
+          "updated_at": "2026-12-09T12:38:51.204Z"
+        },
         {
           "id": "4169861620",
           "title": "【41】2026-12-02，海洋教育研習講師(海濱國小)",
@@ -521,6 +532,17 @@
       "id": "299396540",
       "title": "小遊戲",
       "items": [
+        {
+          "id": "4178249733",
+          "title": "海洋教育",
+          "description": "https://padlet.com/clongwh/1202-s025z75a6os30oap6jn4",
+          "links": [
+            "https://padlet.com/clongwh/1202-s025z75a6os30oap6jn4"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/e9YpQNX5g4DAWxjM",
+          "created_at": "2026-12-09T05:15:39.008Z",
+          "updated_at": "2026-12-09T05:15:39.008Z"
+        },
         {
           "id": "3989621511",
           "title": "Puti-AI滑鼠小勇士(ChatGPT 5.6 Terra)",
@@ -2182,6 +2204,17 @@
       "title": "創作(Creation)",
       "items": [
         {
+          "id": "4177278279",
+          "title": "Puti-AI 突破九宮格生圖器 [技能版]",
+          "description": "https://gemini.google.com/customize/skills/d/1jauGFBU_D-Hqx4G98b2f0mhFTWlqUjNJ?usp=sharing",
+          "links": [
+            "https://gemini.google.com/customize/skills/d/1jauGFBU_D-Hqx4G98b2f0mhFTWlqUjNJ?usp=sharing"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/mDRxWBKk7xAzajb1",
+          "created_at": "2026-12-08T13:59:58.973Z",
+          "updated_at": "2026-12-08T13:59:58.973Z"
+        },
+        {
           "id": "4028112850",
           "title": "Puti-AI 校園海報提示詞產生器 v2.0",
           "description": "https://puti001.github.io/puti-tools/puti_ai_campus_poster_generator.html",
@@ -3702,6 +3735,17 @@
       "id": "374508953",
       "title": "Skill 技能",
       "items": [
+        {
+          "id": "4176247644",
+          "title": "Puti-AI Kahoot! 題庫一鍵生成器",
+          "description": "https://gemini.google.com/customize/skills/d/13pEITQXSCSOSjvxU32yDWVLfDkc3BMTE?usp=sharing",
+          "links": [
+            "https://gemini.google.com/customize/skills/d/13pEITQXSCSOSjvxU32yDWVLfDkc3BMTE?usp=sharing"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/LNV1Q7KnkB9BQmq3",
+          "created_at": "2026-12-07T22:43:37.816Z",
+          "updated_at": "2026-12-07T22:43:37.816Z"
+        },
         {
           "id": "4172514310",
           "title": "Puti-AI 教師法規資料庫【技能】",
