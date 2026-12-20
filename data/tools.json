@@ -1,9 +1,9 @@
 {
   "title": "Puti-AI 教學工具庫(Teaching Tools Hub)",
   "board_url": "https://padlet.com/clongwh/puti_ai_tools",
-  "backed_up_at": "2026-12-13T11:48:24.637258+00:00",
+  "backed_up_at": "2026-12-20T03:44:58.751874+00:00",
   "total_sections": 28,
-  "total_items": 403,
+  "total_items": 407,
   "sections": [
     {
       "id": "271534386",
@@ -532,6 +532,17 @@
       "id": "299396540",
       "title": "小遊戲",
       "items": [
+        {
+          "id": "4183370739",
+          "title": "對戰",
+          "description": "https://puti001.github.io/puti-ai-playground/battle.html",
+          "links": [
+            "https://puti001.github.io/puti-ai-playground/battle.html"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/KxJvagRP3Dl8WAg0",
+          "created_at": "2026-12-14T01:02:31.171Z",
+          "updated_at": "2026-12-14T01:02:31.171Z"
+        },
         {
           "id": "4178249733",
           "title": "海洋教育",
@@ -2204,6 +2215,17 @@
       "title": "創作(Creation)",
       "items": [
         {
+          "id": "4184939823",
+          "title": "Puti-AI 鏤空字體圖片產生器 V1.8",
+          "description": "https://gemini.google.com/customize/skills/d/1zfq-EyWDqTybhDLrJZRBt3inlhg2bzcX?usp=sharing",
+          "links": [
+            "https://gemini.google.com/customize/skills/d/1zfq-EyWDqTybhDLrJZRBt3inlhg2bzcX?usp=sharing"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/AL83Wzv0YdBMW0Pg",
+          "created_at": "2026-12-15T01:50:45.936Z",
+          "updated_at": "2026-12-15T01:50:55.242Z"
+        },
+        {
           "id": "4177278279",
           "title": "Puti-AI 突破九宮格生圖器 [技能版]",
           "description": "https://gemini.google.com/customize/skills/d/1jauGFBU_D-Hqx4G98b2f0mhFTWlqUjNJ?usp=sharing",
@@ -2927,6 +2949,17 @@
       "id": "271756027",
       "title": "簡便工具(Useful)",
       "items": [
+        {
+          "id": "4187567404",
+          "title": "Puti-AI 課堂白板",
+          "description": "https://puti001.github.io/puti-ai-whiteboard/",
+          "links": [
+            "https://puti001.github.io/puti-ai-whiteboard/"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/Ae2Rav7LB6vzQnz4",
+          "created_at": "2026-12-16T23:02:55.794Z",
+          "updated_at": "2026-12-16T23:02:55.794Z"
+        },
         {
           "id": "4157446418",
           "title": "Puti-AI 懸浮教學看板",
@@ -3735,6 +3768,17 @@
       "id": "374508953",
       "title": "Skill 技能",
       "items": [
+        {
+          "id": "4189016352",
+          "title": "Puti-AI 一步步解題教學產生器",
+          "description": "https://gemini.google.com/customize/skills/d/1Dco474pBM4xj61z6QdtlZRooqTmi9F4y?usp=sharing",
+          "links": [
+            "https://gemini.google.com/customize/skills/d/1Dco474pBM4xj61z6QdtlZRooqTmi9F4y?usp=sharing"
+          ],
+          "permalink": "https://padlet.com/clongwh/puti-ai-teaching-tools-hub-tifvrvjcpg51cw7r/wish/lkROZP97vLmLWjMg",
+          "created_at": "2026-12-18T01:37:24.234Z",
+          "updated_at": "2026-12-18T01:37:24.234Z"
+        },
         {
           "id": "4176247644",
           "title": "Puti-AI Kahoot! 題庫一鍵生成器",
